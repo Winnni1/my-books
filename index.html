@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Мои книги — WINNILL</title>
+
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- ШАПКА -->
+        <header class="header">
+
+            <div class="header-top">
+                <span class="logo">WINNILL<span>.</span></span>
+                <span class="header-label">PERSONAL COLLECTION</span>
+            </div>
+
+            <div class="heading">
+
+                <div>
+                    <p class="eyebrow">МОЯ КОЛЛЕКЦИЯ</p>
+
+                    <h1>Мои книги<span>.</span></h1>
+
+                    <p class="subtitle">
+                        Истории, мысли и целые миры на одной полке.
+                    </p>
+                </div>
+
+                <div class="book-count">
+                    <span class="count-number" id="book-count">43</span>
+                    <span class="count-label">КНИГ В КОЛЛЕКЦИИ</span>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- СПИСОК КНИГ -->
+        <div class="section-header">
+            <h2>Все книги</h2>
+            <span>МОЯ БИБЛИОТЕКА</span>
+        </div>
+
+        <section class="books-grid" id="books-grid">
+            <!-- Карточки генерируются автоматически -->
+        </section>
+
+        <!-- ПОДВАЛ -->
+        <footer class="footer">
+            <span>MY PERSONAL LIBRARY</span>
+            <span>2026 ©</span>
+        </footer>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // СПИСОК КНИГ
+        const books = [
+
+            ["Превращение", "Франц Кафка"],
+
+            ["Незнакомка из Уайлдфелл-Холла", "Энни Бронте"],
+
+            ["Сингулярность", "Вернор Виндж"],
+
+            ["Бесы", "Ф. М. Достоевский"],
+
+            ["Спеши любить", "Николас Спаркс"],
+
+            ["Беседы и суждения", "Конфуций"],
+
+            ["О мышах и людях", "Джон Стейнбек"],
+
+            ["Убить пересмешника", "Харпер Ли"],
+
+            ["Антихрист", "Фридрих Ницше"],
+
+            ["По ту сторону добра и зла", "Фридрих Ницше"],
+
+            ["Собачье сердце", "М. А. Булгаков"],
+
+            ["Заводной апельсин", "Энтони Бёрджесс"],
+
+            ["1985", "Энтони Бёрджесс"],
+
+            ["Три товарища", "Эрих Мария Ремарк"],
+
+            ["Триумфальная арка", "Эрих Мария Ремарк"],
+
+            ["О дивный новый мир", "Олдос Хаксли"],
+
+            ["Бойцовский клуб", "Чак Паланик"],
+
+            ["Наедине с собой", "Марк Аврелий"],
+
+            ["Дон Кихот", "Мигель де Сервантес"],
+
+            ["Нежнее нежного лицо твое...", "О. Э. Мандельштам"],
+
+            ["Мы меняем души, на тела...", "Николай Гумилёв"],
+
+            ["Государство", "Платон"],
+
+            ["Божественная комедия", "Данте Алигьери"],
+
+            ["Повелитель мух", "Уильям Голдинг"],
+
+            ["Великий Гэтсби", "Фрэнсис С. Фицджеральд"],
+
+            ["Грозовой перевал", "Эмили Бронте"],
+
+            ["Норвежский лес", "Харуки Мураками"],
+
+            ["Бесцветный Цкуру Тадзаки и годы его странствий", "Харуки Мураками"],
+
+            ["Психопатология обыденной жизни", "Зигмунд Фрейд"],
+
+            ["Очерки по психологии сексуальности", "Зигмунд Фрейд"],
+
+            ["Чапаев и Пустота", "Виктор Пелевин"],
+
+            ["Непобедимое Солнце", "Виктор Пелевин"],
+
+            ['Generation "П"', "Виктор Пелевин"],
+
+            ["Краткая история Советского Союза", "Шейла Фицпатрик"],
+
+            ["Зов Ктулху", "Говард Лавкрафт"],
+
+            ["Государство и революция", "Владимир Ленин"],
+
+            ["Возвращение синей бороды", "Виктор Пелевин"],
+
+            ["Джейн Эйр", "Шарлотта Бронте"],
+
+            ["Маленькие женщины", "Луиза Мэй Олкотт"],
+
+            ["Гордость и предубеждение", "Джейн Остен"],
+
+            ["Так говорил Заратустра", "Фридрих Ницше"],
+
+            ["Яма", "Александр Куприн"],
+
+            ["Вход в рай", "Макс Максимов"],
+
+            ["12 стульев", "И. Ильф, Е. Петров"]
+
+        ];
+
+
+        // ПОЛУЧАЕМ КОНТЕЙНЕР
+        const booksGrid = document.getElementById("books-grid");
+
+
+        // ОБНОВЛЯЕМ СЧЁТЧИК
+        document.getElementById("book-count").textContent =
+            String(books.length).padStart(2, "0");
+
+
+        // ГЕНЕРИРУЕМ КАРТОЧКИ
+        booksGrid.innerHTML = books.map((book, index) => {
+
+            const number = String(index + 1).padStart(2, "0");
+
+            return `
+
+                <article class="book-card">
+
+                    <div class="book-cover">
+
+                        <img
+                            src="images/book${index + 1}.png"
+                            alt="${book[0]}"
+                            loading="lazy"
+                            onerror="
+                                this.style.display='none';
+                                this.parentElement.innerHTML =
+                                '<div class=&quot;placeholder&quot;>${number}</div>';
+                            "
+                        >
+
+                    </div>
+
+                    <div class="book-info">
+
+                        <h3>${book[0]}</h3>
+
+                        <p>${book[1]}</p>
+
+                    </div>
+
+                </article>
+
+            `;
+
+        }).join("");
+
+
+    </script>
+
+</body>
+</html>
